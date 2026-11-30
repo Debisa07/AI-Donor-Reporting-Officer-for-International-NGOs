@@ -1,4 +1,10 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+
+if (process.env.NODE_ENV === "production" && !configuredApiUrl) {
+  throw new Error("NEXT_PUBLIC_API_URL must be set to the deployed API URL before building the frontend.");
+}
+
+export const API_URL = (configuredApiUrl || "http://localhost:4000/api").replace(/\/+$/, "");
 const DEMO_ACCESS_KEY = "reportpilot-demo-access";
 
 export class ApiError extends Error {
